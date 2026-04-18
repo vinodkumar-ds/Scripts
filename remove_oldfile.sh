@@ -22,4 +22,17 @@ count=$(find $dir -type f -mtime +$days | wc -l)
 echo
 echo "Number of files older than $days days : $count"
 echo
+echo
+echo "Do you want to delete these files? yes/no"
+read confirm
+
+if [ "$confirm" = "yes" ]
+then
+	find $dir -type f -mtime $days -delete 
+	echo
+	echo " Clean up completed "
+else
+	echo
+	echo "No files were deleted "
+fi
 
